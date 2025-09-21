@@ -1,0 +1,184 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unas flores (virtuales jeje) para ti 💛</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            overflow: hidden;
+            background: linear-gradient(120deg, #fffbe7, #fff3b0);
+            animation: fondoCambio 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes fondoCambio {
+            0% {
+                background: linear-gradient(120deg, #fffbe7, #fff3b0);
+            }
+
+            50% {
+                background: linear-gradient(120deg, #fff3b0, #ffec99);
+            }
+
+            100% {
+                background: linear-gradient(120deg, #fffbe7, #fff3b0);
+            }
+        }
+
+        h1 {
+            color: #f7b500;
+            font-size: 3rem;
+            margin-top: 50px;
+            z-index: 10;
+            position: relative;
+        }
+
+        .flor {
+            font-size: 6rem;
+            animation: girar 8s linear infinite;
+            display: inline-block;
+            margin: 50px 0;
+            z-index: 10;
+            position: relative;
+        }
+
+        @keyframes girar {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .petalo, .corazon {
+            position: absolute;
+            font-size: 2rem;
+            animation-iteration-count: infinite;
+        }
+
+        .petalo {
+            color: #f7b500;
+            animation-name: caer;
+        }
+
+        @keyframes caer {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .corazon {
+            font-size: 1.5rem;
+            color: pink;
+            animation-name: caerCorazon;
+        }
+
+        @keyframes caerCorazon {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .mensaje {
+            position: absolute;
+            font-size: 1.3rem;
+            color: #f7b500;
+            opacity: 0;
+            transition: opacity 4s ease-in-out;
+        }
+
+        .boton-cancion {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 20px;
+            background-color: #f7b500;
+            color: #fff;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 1.1rem;
+            z-index: 10;
+            position: relative;
+        }
+
+            .boton-cancion:hover {
+                background-color: #ffcc00;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="flor">🌻</div>
+    <h1>Unas flores amarillas para ti 💛</h1>
+    <p>Con mucho cariño, de tu cuchurrumino 💛</p>
+
+    <a class="boton-cancion" href="https://www.youtube.com/watch?v=o8ybaab-QhI&list=RDo8ybaab-QhI&start_radio=1" target="_blank">Escucha esta canción 💛</a>
+
+    <script>
+        // Pétalos lloviendo
+        for (let i = 0; i < 30; i++) {
+            let petalo = document.createElement('div');
+            petalo.className = 'petalo';
+            petalo.style.left = Math.random() * 100 + 'vw';
+            petalo.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            petalo.innerHTML = '🌻';
+            document.body.appendChild(petalo);
+        }
+
+        // Corazones lloviendo
+        for (let i = 0; i < 20; i++) {
+            let corazon = document.createElement('div');
+            corazon.className = 'corazon';
+            corazon.style.left = Math.random() * 100 + 'vw';
+            corazon.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            corazon.innerHTML = '💖';
+            document.body.appendChild(corazon);
+        }
+
+        // Mensajes apareciendo y desapareciendo lentamente
+        const mensajes = [
+            'Bebé te pienso sieeeempreee💛',
+            'No sales de mi meeeeente🌼',
+            'Eres mi vida, eres mi sol y eres el aire que respiro 💛',
+            'Con mucho cariño para mi cuchurrumina preciosa 💛',
+            'Mi princesa hermosaaa 🌼'
+        ];
+
+        mensajes.forEach((texto, i) => {
+            let msg = document.createElement('div');
+            msg.className = 'mensaje';
+            msg.style.left = Math.random() * 70 + 'vw';
+            msg.style.top = Math.random() * 70 + 'vh';
+            msg.innerHTML = texto;
+            document.body.appendChild(msg);
+
+            // Animación de aparición/desaparición repetitiva
+            setInterval(() => {
+                msg.style.opacity = 1;
+                setTimeout(() => { msg.style.opacity = 0; }, 4000);
+            }, 6000 + i * 1000); // Cada mensaje se desface un poco
+        });
+    </script>
+
+</body>
+</html>
